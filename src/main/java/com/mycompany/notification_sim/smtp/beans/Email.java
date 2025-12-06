@@ -1,4 +1,4 @@
-package com.mycompany.notification_sim.smtp.components;
+package com.mycompany.notification_sim.smtp.beans;
 
 import java.util.List;
 

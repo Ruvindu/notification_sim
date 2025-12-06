@@ -1,6 +1,6 @@
 package com.mycompany.notification_sim.smtp.controllers;
 
-import com.mycompany.notification_sim.smtp.components.Email;
+import com.mycompany.notification_sim.smtp.beans.Email;
 import com.mycompany.notification_sim.smtp.components.EmailRepository;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

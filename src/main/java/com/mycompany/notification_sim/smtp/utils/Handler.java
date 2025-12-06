@@ -1,6 +1,6 @@
 package com.mycompany.notification_sim.smtp.utils;
 
-import com.mycompany.notification_sim.smtp.components.Email;
+import com.mycompany.notification_sim.smtp.beans.Email;
 import com.mycompany.notification_sim.smtp.components.EmailRepository;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

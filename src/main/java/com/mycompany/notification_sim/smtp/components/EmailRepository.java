@@ -1,5 +1,6 @@
 package com.mycompany.notification_sim.smtp.components;
 
+import com.mycompany.notification_sim.smtp.beans.Email;
 import org.springframework.stereotype.Component;
 
 import java.util.Collections;
