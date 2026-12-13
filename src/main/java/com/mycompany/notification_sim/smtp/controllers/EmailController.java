@@ -23,7 +23,7 @@ public class EmailController {
         var emails = emailRepository.getAllEmails();
         model.addAttribute("emails", emails);
         model.addAttribute("currentEmailCount", emails.size());
-        model.addAttribute("totalEmailCount", archiveSummary.getTotalEmailCount(emails.size()));
+        model.addAttribute("totalEmailCount", archiveSummary.getTotalEmailCount(emailRepository.getPendingEmailCount()));
         model.addAttribute("lastArchiveTime", archiveSummary.getLastArchiveTime());
         return "emails";
     }

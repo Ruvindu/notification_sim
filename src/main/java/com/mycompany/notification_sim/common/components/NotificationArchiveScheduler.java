@@ -23,10 +23,10 @@ public class NotificationArchiveScheduler {
 
     @Scheduled(fixedRateString = "${notification.archive.interval-ms:60000}")
     public synchronized void archiveReceivedNotifications() {
-        long archivedEmails = emailRepository.archiveReceivedEmails();
-        long archivedSms = smsRepository.archiveReceivedSms();
-        archiveSummary.addArchivedEmailCount(archivedEmails);
-        archiveSummary.addArchivedSmsCount(archivedSms);
+        long receivedEmails = emailRepository.drainReceivedEmailCount();
+        long receivedSms = smsRepository.drainReceivedSmsCount();
+        archiveSummary.addArchivedEmailCount(receivedEmails);
+        archiveSummary.addArchivedSmsCount(receivedSms);
         archiveSummary.markArchiveCompleted();
     }
 }

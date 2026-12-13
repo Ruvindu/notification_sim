@@ -25,7 +25,7 @@ public class SmsController {
         var messages = smsRepository.getAllSms();
         model.addAttribute("sms", messages);
         model.addAttribute("currentSmsCount", messages.size());
-        model.addAttribute("totalSmsCount", archiveSummary.getTotalSmsCount(messages.size()));
+        model.addAttribute("totalSmsCount", archiveSummary.getTotalSmsCount(smsRepository.getPendingSmsCount()));
         model.addAttribute("lastArchiveTime", archiveSummary.getLastArchiveTime());
         model.addAttribute("dummyPhone", dummyPhone);
         return "sms";
