@@ -10,21 +10,30 @@ import java.util.concurrent.CopyOnWriteArrayList;
 @Component
 public class EmailRepository {
     private final List<Email> emails = new CopyOnWriteArrayList<>();
-
     // Add newest at the top
-    public void addEmail(Email email) {
+    public synchronized void addEmail(Email email) {
         emails.addFirst(email);
     }
 
-    public List<Email> getAllEmails() {
+    public synchronized List<Email> getAllEmails() {
         return Collections.unmodifiableList(new CopyOnWriteArrayList<>(emails));
     }
 
-    public void clear() {
+    public synchronized void clear() {
         emails.clear();
     }
 
-    public Email getEmail(int index) {
+    public synchronized long archiveReceivedEmails() {
+        long archivedCount = emails.size();
+        emails.clear();
+        return archivedCount;
+    }
+
+    public synchronized long getCurrentEmailCount() {
+        return emails.size();
+    }
+
+    public synchronized Email getEmail(int index) {
         if (index < 0 || index >= emails.size()) return null;
         return emails.get(index);
     }

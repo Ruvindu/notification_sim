@@ -32,7 +32,9 @@
         </button>
 
         <!-- Email Count -->
-        <span class="badge bg-secondary fs-6 px-3 py-2" th:text="${#lists.size(emails)} + ' emails'">0 emails</span>
+        <span class="badge bg-secondary fs-6 px-3 py-2 me-2" th:text="${currentEmailCount} + ' current emails'">0 current emails</span>
+        <span class="badge bg-primary fs-6 px-3 py-2 me-2" th:text="${totalEmailCount} + ' total received'">0 total received</span>
+        <span class="text-muted small" th:text="${lastArchiveTime != null ? 'Last archive: ' + lastArchiveTime : 'Last archive: not yet run'}">Last archive: not yet run</span>
     </div>
 
 

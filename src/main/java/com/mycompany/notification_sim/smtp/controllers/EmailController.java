@@ -2,6 +2,7 @@ package com.mycompany.notification_sim.smtp.controllers;
 
 import com.mycompany.notification_sim.smtp.beans.Email;
 import com.mycompany.notification_sim.smtp.components.EmailRepository;
+import com.mycompany.notification_sim.common.components.ArchiveSummary;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,14 +11,20 @@ import org.springframework.web.bind.annotation.PathVariable;
 @Controller
 public class EmailController {
     private final EmailRepository emailRepository;
+    private final ArchiveSummary archiveSummary;
 
-    public EmailController(EmailRepository emailRepository) {
+    public EmailController(EmailRepository emailRepository, ArchiveSummary archiveSummary) {
         this.emailRepository = emailRepository;
+        this.archiveSummary = archiveSummary;
     }
 
     @GetMapping("/emails")
     public String listEmails(Model model) {
-        model.addAttribute("emails", emailRepository.getAllEmails());
+        var emails = emailRepository.getAllEmails();
+        model.addAttribute("emails", emails);
+        model.addAttribute("currentEmailCount", emails.size());
+        model.addAttribute("totalEmailCount", archiveSummary.getTotalEmailCount(emails.size()));
+        model.addAttribute("lastArchiveTime", archiveSummary.getLastArchiveTime());
         return "emails";
     }
 

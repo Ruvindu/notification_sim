@@ -33,6 +33,7 @@
         .phone-frame {
             width: 340px;
             height: 640px;
+            box-sizing: border-box;
             background: #fff;
             border-radius: 20px;
             margin: 40px auto;
@@ -40,11 +41,28 @@
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
             border: 6px solid #111;
             position: relative;
+            display: flex;
+            flex-direction: column;
         }
 
         .message-header {
             display: flex;
             justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            flex: 0 0 auto;
+            min-width: 0;
+        }
+
+        .message-details {
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        .message-actions {
+            display: flex;
+            flex: 0 0 auto;
+            gap: 4px;
         }
 
         .message-title {
@@ -54,6 +72,11 @@
         .message-count {
             font-size: small;
             color: #6c757d;
+        }
+
+        .archive-time {
+            white-space: nowrap;
+            font-size: .7rem;
         }
 
         .phone-top-notch {
@@ -68,11 +91,13 @@
         }
 
         .messages-box {
-            height: 465px;
+            flex: 1 1 auto;
+            min-height: 0;
             overflow-y: auto;
             background: #f8f9fa;
             padding: 10px;
             border-radius: 12px;
+            margin-top: 10px;
         }
 
         .sms-bubble {
@@ -99,12 +124,20 @@
         .sms-input-area {
             display: flex;
             gap: 5px;
-            margin-top: 12px;
+            flex: 0 0 auto;
+            margin-top: 10px;
+            min-width: 0;
         }
 
         .sms-input-area input {
-            /*border-radius: 20px;*/
+            min-width: 0;
             padding-left: 15px;
+        }
+
+        @media (max-width: 380px) {
+            .phone-frame {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -174,16 +207,17 @@
                 <div class="phone-top-notch"></div>
 
                 <div class="mt-4 mb-2 message-header">
-                    <div>
+                    <div class="message-details">
                         <b class="message-title">Inbox</b>
                         <span th:if="${dummyPhone != null and dummyPhone != ''}"
                               th:text="'[ ' + ${dummyPhone} + ' ]'">
                         </span>
                         </br>
 
-                        <small class="message-count">Incoming sms : <b th:text="${#lists.size(sms)}">0</b> </small>
+                        <small class="message-count">Current: <b th:text="${currentSmsCount}">0</b> · Total received: <b th:text="${totalSmsCount}">0</b></small>
+                        <small class="message-count archive-time d-block" th:text="${lastArchiveTime != null ? 'Last archive: ' + lastArchiveTime : 'Last archive: not yet run'}">Last archive: not yet run</small>
                     </div>
-                    <div>
+                    <div class="message-actions">
                         <button class="btn btn-secondary btn-sm me-1" onclick="location.reload()">
                             <i class="bi bi-arrow-repeat"></i>
                         </button>
